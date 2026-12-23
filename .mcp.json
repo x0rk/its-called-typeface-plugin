@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "typeface": {
+      "type": "http",
+      "url": "https://itscalledtypeface.com/mcp"
+    }
+  }
+}

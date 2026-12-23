@@ -1,0 +1,12 @@
+{
+  "name": "typeface",
+  "description": "Tools for choosing typefaces, what most people call fonts: recommendations, pairings, licences, previews and installs.",
+  "owner": { "name": "x0rk" },
+  "plugins": [
+    {
+      "name": "its-called-typeface",
+      "source": "./",
+      "description": "Choose the right typeface, what most people call a font, for what you are building: recommendations by mood and use, pairings, licences, a preview of each, and its fonts installed."
+    }
+  ]
+}

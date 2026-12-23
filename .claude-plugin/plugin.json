@@ -1,0 +1,15 @@
+{
+  "name": "its-called-typeface",
+  "displayName": "it's called typeface MCP",
+  "version": "1.2.0",
+  "description": "Choose the right typeface, what most people call a font, for what you are building: recommendations by mood and use, pairings, licences, a preview of each, and its fonts installed.",
+  "author": { "name": "x0rk", "url": "https://itscalledtypeface.com" },
+  "homepage": "https://itscalledtypeface.com/connect",
+  "repository": "https://github.com/x0rk/its-called-typeface-plugin",
+  "license": "MIT",
+  "documentationUrl": "https://itscalledtypeface.com/connect",
+  "supportUrl": "https://itscalledtypeface.com/support",
+  "privacyPolicyUrl": "https://itscalledtypeface.com/privacy",
+  "termsOfServiceUrl": "https://itscalledtypeface.com/terms",
+  "keywords": ["font", "fonts", "typeface", "typefaces", "typography", "font-pairing", "design"]
+}
