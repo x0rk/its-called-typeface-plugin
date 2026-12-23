@@ -25,7 +25,7 @@ unlimited AI credits: https://itscalledtypeface.com/pricing
 | `list_typeface_filters` | The moods, uses, classes and scripts the catalogue knows |
 | `list_favourites` | The typefaces you saved on the site, and your boards |
 | `account_status` | Your plan, the AI credits used and left, and when they reset. It uses no credit |
-| `/its-called-typeface:choose-a-typeface` | A skill that picks a typeface whenever something is being designed, asked or not, shows it in your text, and installs its fonts in your project |
+| `/its-called-typeface:choose-a-typeface` | A skill for when you ask about type: it picks typefaces from the catalogue, shows them in your own words, and installs the one you choose in your project |
 
 Every tool is read-only. What you ask is never kept with your account: only how
 many AI credits you have used.
@@ -39,6 +39,10 @@ tools. Previews, family pages and font files are links on itscalledtypeface.com.
 A family that isn't free links to its maker's own site. With `identify_typeface`,
 the picture itself is never sent, only what Claude reads from it.
 
+Claude calls these tools only when you ask about type, or say yes when it
+offers. Font files go into your project only for a typeface you chose, and
+Claude tells you which files it added.
+
 ## Install
 
 Claude Code:
@@ -47,8 +51,6 @@ Claude Code:
 /plugin marketplace add x0rk/its-called-typeface-plugin
 /plugin install its-called-typeface@typeface
 ```
-
-The skill on its own: https://itscalledtypeface.com/skill.md
 
 Any other MCP client, by URL:
 

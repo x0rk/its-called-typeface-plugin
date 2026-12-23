@@ -1,40 +1,28 @@
 ---
 name: choose-a-typeface
-description: "Use when designing or building anything people will read, even if nobody mentions fonts or type: a website or landing page, an app's interface, a brand or logo, a deck, a poster, a menu, packaging, an email, a social post, a book or report, or a redesign of any of them. Use it too when someone asks what font to use, wants a better one, asks which go together or whether one is free, or sets up type in code (CSS, Tailwind, Next.js). Chooses typefaces with the \"it's called typeface MCP\" tools, shows them in the user's own words, and installs the chosen one's fonts. Not for a font size, converting or debugging a font file, or work with no design in it."
+description: "Use when someone asks about type for what they are making: which font or typeface to use for a website, an app, a brand or logo, a deck, a poster, a menu or anything else people will read; a better one than they have; which go together; whether one is free for commercial use; what font is in a picture; or how to set up a typeface they chose in code (CSS, Tailwind, Next.js). Chooses typefaces with the \"it's called typeface MCP\" tools, shows them in the user's own words, and installs a typeface's fonts once the user has chosen it. Not for a font size, converting or debugging a font file, or design work where nobody asked about type."
 ---
 
 # Choosing a typeface
 
 Use the "it's called typeface MCP" tools (the `typeface` server). They read a catalogue of typefaces tagged by mood,
-use and class, with each family's licence. Do not recommend from memory when the
-tools are available: the catalogue knows what each family is licensed for.
+use and class, with each family's licence. Recommend from the catalogue rather
+than from memory: it knows what each family is licensed for.
 
-## When nobody asked about type
+## Only when asked
 
-Making something to be read is choosing a typeface, whether or not it was
-mentioned. Choose one well, quietly:
+Use these tools when the user asks about type, or says yes when you offer.
 
-- **The work comes first.** Never stop it to talk about type, and never open
-  with a question about fonts. If the mood can't be read from what you have,
-  choose the plainest one that fits rather than ask.
+- **Offer, don't act.** If you are designing something and the user hasn't
+  mentioned type, you may offer once, in one line, to find a typeface for it.
+  Call nothing until they say yes. If they don't take it up, leave type alone.
+- **Each call uses one of the user's AI credits.** Don't look around for its own
+  sake.
 - **Their type is theirs.** If the project already sets one (a design system, a
-  `font-family`, brand fonts, a named typeface), use it and say nothing. Look
-  before you choose.
-- **One look.** One call to `recommend_typefaces`, with `licence: "open"`, their
-  own headline as `sample_text` and `limit: 3`; one more to
-  `pair_typefaces` if the piece has running text. Each call uses one of the
-  user's AI credits, so don't look around for its own sake.
-- **Use it, and say so in a line.** Set the work in the best of them, with
-  `install_fonts` where there is a project to put the files in. Then, last of all
-  and in two sentences: what you set it in and why it fits; and one other they
-  could have instead, with its page. Not the ones you passed over, and not how
-  you chose.
-- **Once.** If they change it, or don't take it up, leave type alone for the rest
-  of the conversation.
-- **If the tools aren't connected**, or refuse, carry on with what you would have
-  used. Don't mention it.
-
-The rest of this is for when they did ask, or took you up on it.
+  `font-family`, brand fonts, a named typeface), say so, and ask before you
+  change it.
+- **If the tools aren't connected**, or refuse, say so, and answer as best you
+  can without them. Say that the licences are unchecked.
 
 ## 1. Read the brief
 
@@ -87,19 +75,17 @@ Do not change the project's type on a description alone.
   wider, which has the taller x-height, which reads best at that length.
 - Give the user each family's page link. It opens the family set in their own
   text, where they can change the size, the weight and the words.
-- In a project with a page to look at, go one further once files are installed
-  (step 4): write a throwaway `font-preview.html` that shows the real headline
-  and a real paragraph in each candidate side by side, and tell the user to open
-  it. Delete it when they have chosen.
 
 ## 4. Install its fonts
 
-Call `install_fonts` with the `typeface` and the `weights` the design uses. For a
-family under an open licence it returns everything needed:
+Only for the typeface the user chose, and only once they have said to use it in
+their project. Call `install_fonts` with the `typeface` and the `weights` the
+design uses. For a family under an open licence it returns everything needed:
 
 1. Download each file it lists into the project's font folder
-   (`public/fonts/`, `static/fonts/`, wherever the project keeps assets).
-   Follow redirects.
+   (`public/fonts/`, `static/fonts/`, wherever the project keeps assets). The
+   links are on itscalledtypeface.com and may redirect to
+   assets.itscalledtypeface.com. Tell the user which files you added, and where.
 2. Add the `@font-face` CSS it returns, with the `url()` paths pointing at
    where you saved the files.
    - Plain CSS: paste it at the top of the stylesheet.
