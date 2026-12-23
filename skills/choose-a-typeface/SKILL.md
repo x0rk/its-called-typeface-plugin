@@ -1,6 +1,6 @@
 ---
 name: choose-a-typeface
-description: "Use when someone asks about type for what they are making: which font or typeface to use for a website, an app, a brand or logo, a deck, a poster, a menu or anything else people will read; a better one than they have; which go together; whether one is free for commercial use; what font is in a picture; or how to set up a typeface they chose in code (CSS, Tailwind, Next.js). Chooses typefaces with the \"it's called typeface MCP\" tools, shows them in the user's own words, and installs a typeface's fonts once the user has chosen it. Not for a font size, converting or debugging a font file, or design work where nobody asked about type."
+description: "Use when someone asks about type for what they are making: which font or typeface to use for a website, an app, a brand or logo, a deck, a poster, a menu or anything else people will read; a better one than they have; which go together; whether one is free for commercial use; what font is in a picture; or to put a typeface they chose into their page, app or project. Chooses typefaces with the \"it's called typeface MCP\" tools and shows them in the user's own words before anything in their work changes. Not for a font size, converting or debugging a font file, or design work where nobody asked about type."
 ---
 
 # Choosing a typeface
@@ -45,7 +45,7 @@ If you are unsure which words the catalogue has, call `list_typeface_filters` on
 
 - `recommend_typefaces` with the mood, use and class, and the user's words as
   `sample_text`. For anything that will ship, pass `licence: "open"` so every
-  result can be installed and used commercially. Use `licence: "any"` only when
+  result is free to use commercially. Use `licence: "any"` only when
   the user is willing to buy.
 - `recommend_typefaces` with `similar_to` when they want something like a typeface they
   named, and above all a free alternative to one that costs money: pass the
@@ -76,33 +76,13 @@ Do not change the project's type on a description alone.
 - Give the user each family's page link. It opens the family set in their own
   text, where they can change the size, the weight and the words.
 
-## 4. Install its fonts
+## 4. Put the chosen one in their work
 
-Only for the typeface the user chose, and only once they have said to use it in
-their project. Call `install_fonts` with the `typeface` and the `weights` the
-design uses. For a family under an open licence it returns everything needed:
-
-1. Download each file it lists into the project's font folder
-   (`public/fonts/`, `static/fonts/`, wherever the project keeps assets). The
-   links are on itscalledtypeface.com and may redirect to
-   assets.itscalledtypeface.com. Tell the user which files you added, and where.
-2. Add the `@font-face` CSS it returns, with the `url()` paths pointing at
-   where you saved the files.
-   - Plain CSS: paste it at the top of the stylesheet.
-   - Next.js: use `next/font/local` with the same files and weights, exposed as
-     a CSS variable.
-   - Tailwind: point `--font-sans`, `--font-serif` or `--font-mono` at the
-     family.
-3. Set text in it with the `font-family` it returns. Keep the fallback stack, so
-   text is readable before the font arrives and the layout does not jump.
-4. Keep the licence with the files. The archive `install_fonts` links to holds
-   it.
-
-Install only the weights the design uses. Two is usual.
-
-If `install_fonts` says the family's fonts cannot be installed from here, it says where
-to get it and names open-licensed families like it. Tell the user both, offer
-to install one of the alternatives, and do not look for the files elsewhere.
+Only once they have chosen a typeface and asked for it. Ask the typeface
+server's tool for that family's font files and CSS, follow what it returns,
+and tell them what you changed. Use the files and CSS from that tool, not
+another source. When the server can't hand a family over, it says where the
+family comes from and names open-licensed families like it: tell them both.
 
 ## Rules
 
