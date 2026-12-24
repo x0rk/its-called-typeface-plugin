@@ -26,9 +26,16 @@ Use these tools when the user asks about type, or says yes when you offer.
 
 ## 1. Read the brief
 
-Work out four things before calling anything, from what the user said and from
-the project itself (its README, its existing CSS, what it is for):
+Work out these before calling anything, from what the user said and from the
+project itself (its README, its existing CSS, what it is for). What the type has
+to do comes before how it feels.
 
+- **The job.** The longest thing it will set and the smallest size. Whether it
+  needs figures in columns, an italic, or many weights. Every language it will
+  be read in: pass each writing beyond Latin as `script`.
+- **Where it will be used.** A website or app can take any font file. In Word,
+  Google Docs, Canva or a phone's own editor, the typeface has to be offered
+  there or be one they can add: say so, and ask them to check it is.
 - **Mood**, one to three words: minimal, friendly, techy, warm, quiet, serious,
   retro, quirky, bold, editorial, vintage, playful, elegant, luxury, rugged,
   brutalist, futuristic, cold.
@@ -39,7 +46,15 @@ the project itself (its README, its existing CSS, what it is for):
 - **Their words.** The real headline, product name or sentence the type will
   set. Take it from the page you are working on.
 
-If you are unsure which words the catalogue has, call `list_typeface_filters` once.
+Their own words are read too: "law firm", "restaurant menu" and "online store"
+work as a use. If you are unsure which words the catalogue has, call
+`list_typeface_filters` once.
+
+Ask a question only when the answer would change what you recommend, one at a
+time. Otherwise assume, say what you assumed, and show them something.
+
+If what they already use does the job, say that. A change is not always the
+answer.
 
 ## 2. Find candidates
 
@@ -62,8 +77,20 @@ If you are unsure which words the catalogue has, call `list_typeface_filters` on
   it the family they already have and say which part that family plays in
   `role`: the partners it returns play the other.
 
-Offer two to four, not ten. For each: one sentence on why it fits this project,
-its licence line exactly as the tool gave it, and its preview link.
+Offer two to four, not ten, and make them differ: a sans, a serif and something
+with more character tells the user more than three sans that look alike. Say
+which you would pick and why.
+
+For each: one sentence on why it fits this project, its licence line exactly as
+the tool gave it, and its preview link. When a result has `good_to_know`, pass
+it on as the plain fact it is ("it comes in one weight"). It is there to help
+them choose, not a mark against the typeface or whoever made it.
+
+When they ask for others, call again with the ones already shown in `exclude`.
+Several families often fit equally well, so the first is not the only answer.
+
+One typeface is enough for most things, and two for nearly all. Keep monospace
+for code, unless they want its look.
 
 ## 3. Show it before applying it
 
@@ -73,6 +100,10 @@ Do not change the project's type on a description alone.
   text will be set at (`weight: 700` for a headline). It returns a picture of
   each, in the order you asked. Look at them and say what you see: which is
   wider, which has the taller x-height, which reads best at that length.
+- For body text, an app or a table, pass `view: "reading"`: a paragraph at the
+  size it is read at, with the letters and figures easily taken for one another.
+- If it says a typeface has no letter for some of their words, tell them, and
+  offer one that does.
 - Give the user each family's page link. It opens the family set in their own
   text, where they can change the size, the weight and the words.
 
@@ -84,6 +115,14 @@ and tell them what you changed. Use the files and CSS from that tool, not
 another source. When the server can't hand a family over, it says where the
 family comes from and names open-licensed families like it: tell them both.
 
+- Pass `project: "nextjs"` when the project is a Next.js app.
+- It gives a line height and letter spacing worked out from that typeface's own
+  letters. Start from those rather than keeping the last typeface's.
+- Put it where the project already sets its type (a theme, a token, a font
+  variable), and change only the part it was chosen for.
+- Look at the page after. If the file isn't found, another font shows and
+  nothing reports an error.
+
 ## Rules
 
 - Never call a family free unless its licence line says so.
@@ -91,3 +130,7 @@ family comes from and names open-licensed families like it: tell them both.
   them.
 - If nothing fits, say so and try different words. Do not fall back to a
   generic default without telling the user.
+- Never run a typeface or its maker down, and don't rank one maker against
+  another. Say what each is good for.
+- Don't choose by what a class is said to mean ("serifs look trustworthy").
+  Choose by the job and by how it looks in their words.
